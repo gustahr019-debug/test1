@@ -1,0 +1,20 @@
+.nav-item {
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+
+  color: white;
+
+  background: #0D1B2B;
+
+  border-radius: 4px;
+}
+
+.nav-item:hover {
+  background: #0D1B2B;
+  border: 2px solid #FF6B00;
+  color: white;
+}
+.navbar {
+  display: flex;
+  gap: 0.25rem;
+}

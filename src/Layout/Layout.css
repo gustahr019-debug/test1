@@ -1,0 +1,11 @@
+.layout {
+  display: flex;
+  flex-direction: column; /* garante empilhamento vertical */
+  min-height: 100vh;
+  margin: 0;
+}
+
+.layout-main {
+  flex: 1; /* ocupa espaço restante */
+  padding: 24px;
+}

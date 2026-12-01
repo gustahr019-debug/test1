@@ -1,0 +1,290 @@
+/* src/pages/administrador/Partidas.css */
+
+.admin-tela {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+.admin-tela-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 15px;
+}
+
+.admin-tela-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.admin-tela-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Botões */
+.botao-novo {
+  background-color: #ff6b00;
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  transition: background-color 0.2s ease;
+}
+
+.botao-novo:hover {
+  background-color: #e05e00;
+}
+
+/* Formulário */
+.form-campeonato {
+  background-color: #0d1b2b;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.form-campeonato h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.campo-form {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.campo-form input,
+.campo-form select {
+  background-color: #132238;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+}
+
+.campo-form input:focus,
+.campo-form select:focus {
+  border-color: #ff6b00;
+  outline: none;
+}
+
+.form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.botao-cancelar {
+  background-color: transparent;
+  color: #94a3b8;
+  border: 1px solid #1e293b;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-cancelar:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.botao-salvar {
+  background-color: #ff6b00;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-salvar:hover {
+  background-color: #e05e00;
+}
+
+/* Lista de Partidas */
+.lista-partidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.partida-card {
+  background-color: #0d1b2b;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.2s ease;
+}
+
+.partida-card:hover {
+  border-color: #ff6b00;
+}
+
+.partida-campeonato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 10px;
+}
+
+.partida-campeonato span {
+  font-size: 20px;
+}
+
+.partida-campeonato strong {
+  display: block;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.partida-campeonato small {
+  font-size: 11px;
+  color: #ff6b00;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.partida-times {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  background-color: #132238;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.partida-time {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.partida-time span {
+  background-color: rgba(255, 107, 0, 0.15);
+  color: #ff6b00;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.partida-vs {
+  font-weight: 700;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.partida-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 16px;
+  border-top: 1px solid #1e293b;
+  padding-top: 12px;
+}
+
+.partida-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.botao-editar {
+  background-color: transparent;
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-editar:hover {
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+.botao-excluir {
+  background-color: transparent;
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-excluir:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Estado Vazio */
+.estado-vazio {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #0d1b2b;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.estado-vazio-icone {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.estado-vazio h3 {
+  font-size: 18px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.estado-vazio p {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.estado-vazio-botao {
+  margin: 0 auto;
+}

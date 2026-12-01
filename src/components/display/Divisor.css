@@ -1,0 +1,16 @@
+.divider {
+  background-color: #ff6b00;
+  flex-shrink: 0;
+}
+
+/* Divisor horizontal */
+.divider--horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+/* Divisor vertical */
+.divider--vertical {
+  width: 1px;
+  height: 100%;
+}

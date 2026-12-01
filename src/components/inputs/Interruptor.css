@@ -1,0 +1,66 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.switch-input {
+  display: none;
+}
+
+.switch-slider {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background-color: #000000;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+
+  /* 🔥 BORDA LARANJA */
+  border: 2px solid #FF6B00;
+  box-sizing: border-box;
+}
+
+.switch-slider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.2s;
+}
+
+/* estado ativo */
+.switch-input:checked + .switch-slider::before {
+  transform: translate(18px, -50%);
+}
+
+/* Estado ativo */
+.switch-input:checked + .switch-slider {
+  background-color: #ff6b00;
+  border-color: #ff6b00;
+}
+
+/*.switch-input:checked + .switch-slider::before {
+  transform: translateX(18px);
+}*/
+
+.switch-label {
+  font-size: 14px;
+}
+
+/* Estado desabilitado */
+.switch-input:disabled + .switch-slider {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.switch-input:disabled ~ .switch-label {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

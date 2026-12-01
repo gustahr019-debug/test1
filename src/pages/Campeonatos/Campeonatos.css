@@ -1,0 +1,139 @@
+/* src/pages/Campeonatos/Campeonatos.css */
+
+.container-campeonatos {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+}
+
+.topo-pagina {
+  margin-bottom: 30px;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 15px;
+}
+
+.topo-pagina h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 5px;
+}
+
+.topo-pagina p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.grade-campeonatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card-campeonato-publico {
+  background-color: #0d1b2b;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card-campeonato-publico:hover {
+  border-color: #ff6b00;
+  transform: translateY(-2px);
+}
+
+.card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.card-cabecalho h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.badge-modalidade {
+  background-color: rgba(255, 107, 0, 0.15);
+  color: #ff6b00;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.card-descricao {
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.card-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 20px;
+  border-top: 1px solid #1e293b;
+  border-bottom: 1px solid #1e293b;
+  padding: 14px 0;
+}
+
+.card-rodape {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.status-campeonato {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-aguardando {
+  background-color: rgba(234, 179, 8, 0.15);
+  color: #facc15;
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+
+.status-em-andamento {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-finalizado {
+  background-color: rgba(148, 163, 184, 0.15);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.texto-carregando,
+.texto-erro,
+.texto-vazio {
+  text-align: center;
+  padding: 50px;
+  color: #94a3b8;
+  font-size: 15px;
+}
+
+.texto-erro {
+  color: #ef4444;
+}

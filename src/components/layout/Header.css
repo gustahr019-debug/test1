@@ -1,0 +1,13 @@
+.header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1rem;
+  background: #000000;
+}
+.nome-site {
+  color: #FF6B00;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}

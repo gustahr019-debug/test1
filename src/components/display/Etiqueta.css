@@ -1,0 +1,47 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 10px;
+
+  max-width: fit-content;
+  height: 30px;
+
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  user-select: none;
+}
+
+/* Cor padrão */
+.etiqueta-default {
+  background-color: #e5e5e5;
+  color: #333;
+}
+
+/* Azul */
+.etiqueta-primary {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Verde */
+.etiqueta-success {
+  background-color: #16a34a;
+  color: white;
+}
+
+/* Amarelo */
+.etiqueta-warning {
+  background-color: #eab308;
+  color: #222;
+}
+
+/* Vermelho */
+.etiqueta-danger {
+  background-color: #dc2626;
+  color: white;
+}

@@ -1,0 +1,39 @@
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+
+  border: 2px solid #FF6B00;
+  border-radius: 12px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  background-color: #0D1B2B;
+  color: white;
+}
+
+.tabela-linha {
+  border-bottom: 1px solid #FF6B00;
+}
+
+.tabela-linha:hover {
+  background-color: #132238;
+}
+
+.tabela-cabecalho {
+  padding: 12px;
+  text-align: left;
+
+  background-color: #132238;
+  color: #ffffff;
+
+  font-weight: 600;
+}
+
+.tabela-celula {
+  padding: 12px;
+  color: #FF6B00;
+}

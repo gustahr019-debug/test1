@@ -1,0 +1,379 @@
+.usuario-page {
+  min-height: 100vh;
+  display: flex;
+  background-color: #080d18;
+  color: white;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.usuario-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background-color: #0d1b2b;
+  border-right: 1px solid #26384d;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.usuario-voltar {
+  width: 100%;
+  padding: 22px 25px;
+
+  background: transparent;
+  border: none;
+
+  color: #ff6b00;
+  font-size: 16px;
+  font-weight: bold;
+
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.usuario-voltar:hover {
+  color: white;
+}
+
+.usuario-sidebar nav {
+  padding: 20px 12px;
+}
+
+/* ITENS DO MENU */
+
+.usuario-menu-item {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 18px;
+  margin-bottom: 6px;
+
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+
+  color: #9ca9bc;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  text-align: left;
+  cursor: pointer;
+
+  box-sizing: border-box;
+}
+
+.usuario-menu-item:hover {
+  background-color: #162438;
+  color: white;
+}
+
+.usuario-menu-item.ativo {
+  background-color: #332726;
+  border-left-color: #ff6b00;
+
+  color: #ff6b00;
+  font-weight: bold;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.usuario-header {
+  min-height: 82px;
+
+  padding: 0 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #0d1b2b;
+
+  border-bottom: 1px solid #26384d;
+
+  box-sizing: border-box;
+}
+
+.usuario-header h1 {
+  margin: 0;
+
+  color: white;
+
+  font-size: 28px;
+}
+
+.usuario-header > span {
+  color: #9ca9bc;
+  font-size: 15px;
+}
+
+/* =========================
+   SEÇÕES
+========================= */
+
+.usuario-section {
+  margin: 25px 30px;
+  padding: 28px;
+
+  flex: 1;
+
+  background-color: #0d1b2b;
+
+  border: 1px solid #51331f;
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+.usuario-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  color: #ff6b00;
+}
+
+.usuario-section-title h2 {
+  margin: 0;
+
+  color: white;
+
+  font-size: 21px;
+}
+
+/* =========================
+   INSCRIÇÃO
+========================= */
+
+.inscricao-card {
+  width: 100%;
+  max-width: none;
+
+  padding: 20px;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+
+  gap: 15px;
+
+  background-color: #111f32;
+
+  border: 1px solid #26384d;
+  border-radius: 8px;
+
+  box-sizing: border-box;
+}
+
+.inscricao-card h3 {
+  margin: 0 0 8px;
+
+  color: white;
+
+  font-size: 18px;
+}
+
+.inscricao-card p {
+  margin: 5px 0;
+
+  color: #aeb9c9;
+
+  font-size: 14px;
+}
+
+/* =========================
+   BUSCA
+========================= */
+
+.busca-campeonato {
+  width: 100%;
+
+  margin: 20px 0;
+
+  padding: 12px 15px;
+
+  box-sizing: border-box;
+
+  background-color: #111f32;
+
+  border: 1px solid #34445c;
+  border-radius: 7px;
+
+  color: white;
+
+  font-size: 14px;
+
+  outline: none;
+}
+
+.busca-campeonato:focus {
+  border-color: #ff6b00;
+}
+
+.busca-campeonato::placeholder {
+  color: #75849a;
+}
+
+/* =========================
+   CAMPEONATOS
+========================= */
+
+.campeonato-disponivel {
+  padding: 18px 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-top: 1px solid #26384d;
+}
+
+.campeonato-disponivel h3 {
+  margin: 0 0 10px;
+
+  color: white;
+
+  font-size: 18px;
+}
+
+.disponivel-info {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  color: #aeb9c9;
+
+  font-size: 13px;
+}
+
+.disponivel-acoes {
+  display: flex;
+
+  gap: 8px;
+
+  flex-shrink: 0;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 850px) {
+  .usuario-sidebar {
+    width: 210px;
+  }
+
+  .usuario-header {
+    padding: 0 25px;
+  }
+
+  .usuario-section {
+    margin: 22px;
+  }
+
+  .campeonato-disponivel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .disponivel-acoes {
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .usuario-page {
+    flex-direction: column;
+  }
+
+  .usuario-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .usuario-sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 8px;
+  }
+
+  .usuario-menu-item {
+    min-width: 130px;
+    justify-content: center;
+  }
+
+  .usuario-header {
+    min-height: 75px;
+    padding: 15px 20px;
+  }
+
+  .usuario-header h1 {
+    font-size: 22px;
+  }
+
+  .usuario-section {
+    margin: 18px 12px;
+    padding: 18px;
+  }
+
+  .inscricao-card {
+    grid-template-columns: 1fr;
+  }
+
+  .disponivel-info {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
+/* Garante que o conteúdo do painel organiza os elementos verticalmente */
+.usuario-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px;
+  flex: 1;
+  background-color: #0b131e; /* Ajuste para a cor de fundo do seu tema */
+  color: #ffffff;
+  overflow-y: auto;
+}
+
+/* Estilo para a caixa do formulário de perfil se ajustar perfeitamente */
+.usuario-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* =========================
+   PERFIL
+========================= */
+
+.usuario-content > .perfil-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.usuario-content > .perfil-container .perfil-header,
+.usuario-content > .perfil-container .perfil-form,
+.usuario-content > .perfil-container .perfil-section {
+  width: 100%;
+  box-sizing: border-box;
+}

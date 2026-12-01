@@ -1,0 +1,42 @@
+/* UsuarioPage.css */
+.usuario-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.usuario-page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.usuario-page-content {
+  background-color: #0D1B2B;
+  border: 2px solid #FF6B00;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.usuario-card {
+  background-color: #132238;
+  border: 1px solid #FF6B00;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.usuario-card-info {
+  flex: 1;
+}
+
+.usuario-dados {
+  padding: 12px 0;
+}
+
+.usuario-dados h3 {
+  color: #FF6B00;
+}
+
+.usuario-acoes {
+  margin-top: 16px;
+}

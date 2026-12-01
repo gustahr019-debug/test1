@@ -1,0 +1,106 @@
+.home {
+  background-color: #000;
+  display: flex;
+  height: 100vh;
+}
+
+.home-topo {
+  text-align: center;
+}
+/* Título principal */
+.home-topo h1 {
+  color: #ff6600;
+  text-align: center;
+}
+
+/* Títulos dos cards */
+.card-home h2 {
+  color: #ff6600;
+}
+.card-home {
+  width: 260px;
+  min-height: 150px;
+
+  padding: 20px;
+
+  background: #0d1b2b;
+
+  border: 2px solid #ff6b00;
+
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+.icone {
+  font-size: 42px;
+  color: #ff6b00;
+  margin-bottom: 15px;
+}
+
+.card-home p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin: 0;
+  color: white;
+}
+.botoes-acesso {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.botao-acesso {
+  padding: 12px 30px;
+  background-color: #0d1b2b;
+  color: white;
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card-icone {
+  color: #ff6b00;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-icone svg {
+  width: 42px;
+  height: 42px;
+}
+.botao-admin {
+  padding: 12px 24px;
+
+  background-color: #0d1b2b;
+  color: white;
+
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+
+  cursor: pointer;
+  font-size: 16px;
+}
+.botao-home {
+  padding: 12px 24px;
+
+  background-color: #0d1b2b;
+  color: white;
+
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+.botoes-home {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}

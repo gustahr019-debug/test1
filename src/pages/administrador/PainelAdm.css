@@ -1,0 +1,948 @@
+/* ================================
+   PAINEL ADMINISTRATIVO
+================================ */
+
+.painel-adm {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #000;
+  color: white;
+}
+
+/* ================================
+   MENU LATERAL
+================================ */
+
+.painel-sidebar {
+  width: 380px;
+  min-height: 100vh;
+  background: #0d1b2b;
+  border-right: 1px solid #263a55;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-logo-icone {
+  font-size: 25px;
+}
+
+.sidebar-logo strong {
+  display: block;
+  color: white;
+  font-size: 20px;
+}
+
+.sidebar-logo span {
+  display: block;
+  color: white;
+  font-size: 16px;
+}
+
+/* MENU */
+
+.sidebar-menu {
+  padding: 10px 22px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 18px 20px;
+  margin-bottom: 12px;
+
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  transition: none;
+}
+
+.sidebar-item:hover {
+  background: #132238;
+  border: 1px solid #ff6b00;
+}
+
+.sidebar-item.ativo {
+  background: #ff6b00;
+  color: #000;
+  border: 1px solid #ff6b00;
+}
+
+/* BOTÃO VOLTAR */
+
+.sidebar-final {
+  padding: 15px 24px;
+}
+
+.botao-voltar {
+  width: 220px;
+
+  padding: 14px;
+
+  background: #405066;
+  color: white;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: none;
+}
+
+.botao-voltar:hover {
+  background: #ff6b00;
+  color: #000;
+}
+
+/* ================================
+   ÁREA PRINCIPAL
+================================ */
+
+.painel-area {
+  flex: 1;
+  min-width: 0;
+  background: #000;
+}
+
+.painel-header {
+  min-height: 120px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px 30px;
+
+  border-bottom: 1px solid #263a55;
+  box-sizing: border-box;
+}
+
+.painel-header h1 {
+  margin: 0;
+
+  color: #ff6b00;
+
+  font-size: 44px;
+}
+
+.painel-header p {
+  margin-top: 20px;
+
+  color: white;
+
+  font-size: 18px;
+}
+
+/* USUÁRIO */
+
+.painel-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.usuario-icone {
+  font-size: 25px;
+}
+
+.painel-usuario strong,
+.painel-usuario span {
+  color: white;
+  font-size: 18px;
+}
+
+/* ================================
+   CONTEÚDO
+================================ */
+
+.painel-conteudo {
+  padding: 30px 55px;
+  box-sizing: border-box;
+}
+
+.conteudo-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 30px;
+}
+
+.conteudo-topo h2 {
+  margin: 0;
+
+  color: white;
+  font-size: 32px;
+}
+
+.conteudo-topo p {
+  margin-top: 15px;
+
+  color: white;
+  font-size: 18px;
+}
+
+/* ================================
+   BOTÃO NOVO CAMPEONATO
+================================ */
+
+.botao-novo {
+  padding: 16px 25px;
+
+  background: #ff6b00;
+  color: #000;
+
+  border: 2px solid #ff6b00;
+  border-radius: 10px;
+
+  font-size: 18px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: none;
+}
+
+.botao-novo:hover {
+  background: #ff6b00;
+  color: #000;
+  border-color: #ff6b00;
+}
+
+/* ================================
+   CARDS DE RESUMO
+================================ */
+
+.cards-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  margin-bottom: 35px;
+}
+
+.card-resumo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 20px;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+}
+
+.card-resumo-icone {
+  font-size: 30px;
+}
+
+.card-resumo span {
+  display: block;
+
+  color: white;
+  font-size: 15px;
+}
+
+.card-resumo strong {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #ff6b00;
+  font-size: 25px;
+}
+
+/* ================================
+   SEUS CAMPEONATOS
+================================ */
+
+.secao-titulo h2 {
+  color: white;
+  font-size: 28px;
+}
+
+.secao-titulo p {
+  color: white;
+  font-size: 16px;
+}
+
+/* ================================
+   CAMPEONATO
+================================ */
+
+.lista-campeonatos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.campeonato {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 20px;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+}
+
+.campeonato-dados {
+  flex: 1;
+}
+
+.campeonato h3 {
+  margin: 0 0 15px;
+
+  color: #ff6b00;
+
+  font-size: 22px;
+}
+
+.campeonato-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.campeonato-info span {
+  padding: 7px 10px;
+
+  background: #000;
+
+  border: 1px solid #ff6b00;
+  border-radius: 6px;
+
+  color: white;
+
+  font-size: 14px;
+}
+
+.campeonato-descricao {
+  margin-top: 15px;
+
+  color: white;
+}
+
+/* ================================
+   BOTÕES EDITAR / EXCLUIR
+================================ */
+
+.campeonato-acoes {
+  display: flex;
+  gap: 10px;
+}
+
+/* EDITAR */
+
+.botao-editar {
+  padding: 11px 18px;
+
+  background: #0d1b2b;
+  color: #ff6b00;
+
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: none;
+}
+
+.botao-editar:hover {
+  background: #ff6b00;
+  color: #000;
+}
+
+/* EXCLUIR */
+
+.botao-excluir {
+  padding: 11px 18px;
+
+  background: transparent;
+  color: #ff6b00;
+
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: none;
+}
+
+.botao-excluir:hover {
+  background: #ff6b00;
+  color: #000;
+}
+
+/* ================================
+   FORMULÁRIO
+================================ */
+
+.form-campeonato {
+  padding: 25px;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+}
+
+.form-campeonato h2 {
+  color: #ff6b00;
+}
+
+.campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.campo-form label {
+  color: white;
+  font-weight: bold;
+}
+
+.campo-form input,
+.campo-form select,
+.campo-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  background: #000;
+  color: white;
+
+  border: 1px solid #ff6b00;
+  border-radius: 7px;
+
+  outline: none;
+}
+
+.campo-form textarea {
+  min-height: 100px;
+}
+
+/* BOTÕES DO FORMULÁRIO */
+
+.form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.botao-salvar {
+  padding: 12px 20px;
+
+  background: #ff6b00;
+  color: #000;
+
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.botao-cancelar {
+  padding: 12px 20px;
+
+  background: #0d1b2b;
+  color: #ff6b00;
+
+  border: 2px solid #ff6b00;
+  border-radius: 8px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* ================================
+   ESTADO VAZIO
+================================ */
+
+.estado-vazio {
+  padding: 50px;
+
+  text-align: center;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+}
+
+.estado-vazio-icone {
+  font-size: 45px;
+}
+
+.estado-vazio h3 {
+  color: white;
+  font-size: 22px;
+}
+
+.estado-vazio p {
+  color: white;
+}
+
+/* =================================
+   TELA DE TIMES
+================================= */
+
+.admin-tela {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* =================================
+   FORMULÁRIO DE TIMES
+================================= */
+
+.admin-tela .form-campeonato {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 25px 0 30px;
+
+  padding: 25px;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.admin-tela .form-campeonato h2 {
+  margin: 0 0 25px;
+
+  color: #ff6b00;
+  font-size: 24px;
+}
+
+/* CAMPOS */
+
+.admin-tela .campo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.admin-tela .campo-form label {
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.admin-tela .campo-form input,
+.admin-tela .campo-form select {
+  width: 100%;
+  height: 48px;
+
+  padding: 10px 14px;
+
+  background: #000;
+  color: white;
+
+  border: 1px solid #ff6b00;
+  border-radius: 8px;
+
+  box-sizing: border-box;
+
+  font-size: 16px;
+}
+
+.admin-tela .campo-form input:focus,
+.admin-tela .campo-form select:focus {
+  outline: none;
+  border: 2px solid #ff6b00;
+}
+
+/* =================================
+   BOTÕES DO FORMULÁRIO
+================================= */
+
+.admin-tela .form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 25px;
+}
+
+.admin-tela .botao-salvar,
+.admin-tela .botao-cancelar {
+  min-width: 160px;
+
+  padding: 13px 20px;
+
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: none;
+}
+
+/* SALVAR */
+
+.admin-tela .botao-salvar {
+  background: #ff6b00;
+  color: #000;
+
+  border: 2px solid #ff6b00;
+}
+
+/* CANCELAR */
+
+.admin-tela .botao-cancelar {
+  background: #0d1b2b;
+  color: #ff6b00;
+
+  border: 1px solid #526277;
+}
+
+/* =================================
+   ÁREA "NENHUM TIME"
+================================= */
+
+.admin-tela .estado-vazio {
+  width: 100%;
+  max-width: 1080px;
+
+  min-height: 350px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 20px;
+  padding: 40px;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+}
+
+.admin-tela .estado-vazio-icone {
+  margin-bottom: 15px;
+
+  font-size: 45px;
+}
+
+.admin-tela .estado-vazio h3 {
+  margin: 0;
+
+  color: white;
+
+  font-size: 28px;
+}
+
+.admin-tela .estado-vazio p {
+  margin: 15px 0 25px;
+
+  color: white;
+
+  font-size: 17px;
+}
+
+/* =================================
+   LISTA DE TIMES
+================================= */
+
+.lista-times {
+  width: 100%;
+  max-width: 1080px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.time-card {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  background: #0d1b2b;
+
+  border: 1px solid #263a55;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+.time-icone {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  border: 1px solid #ff6b00;
+  border-radius: 10px;
+
+  font-size: 27px;
+}
+
+.time-dados {
+  flex: 1;
+}
+
+.time-dados h3 {
+  margin: 0 0 12px;
+
+  color: #ff6b00;
+
+  font-size: 21px;
+}
+
+.time-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.time-info span {
+  padding: 7px 10px;
+
+  background: #000;
+
+  border: 1px solid #263a55;
+  border-radius: 6px;
+
+  color: white;
+
+  font-size: 14px;
+}
+
+.time-acoes {
+  display: flex;
+  gap: 10px;
+}
+
+/* =================================
+   RESPONSIVO
+================================= */
+
+@media (max-width: 700px) {
+  .admin-tela .form-acoes {
+    flex-direction: column;
+  }
+
+  .admin-tela .botao-salvar,
+  .admin-tela .botao-cancelar {
+    width: 100%;
+  }
+
+  .time-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .time-icone {
+    margin: 0 auto;
+  }
+
+  .time-dados {
+    text-align: center;
+  }
+
+  .time-info {
+    justify-content: center;
+  }
+
+  .time-acoes {
+    width: 100%;
+  }
+
+  .time-acoes button {
+    flex: 1;
+  }
+}
+/* =================================================_
+   ESTILOS DA TELA DE PARTIDAS (Criação e Listagem)
+   ================================================= */
+
+.partidas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  max-width: 800px;
+}
+
+.partidas-header h2 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.partidas-header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* Cartões / Secções */
+.partidas-card {
+  background-color: #0b131e;
+  border: 1px solid #1e293b;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.partidas-card h3 {
+  color: #f97316;
+  font-size: 15px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Formulário de Criação */
+.partidas-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: #94a3b8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  background-color: #1e293b;
+  color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #f97316;
+}
+
+/* Botão de Ação */
+.btn-cadastrar {
+  background-color: #f97316;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cadastrar:hover {
+  background-color: #ea580c;
+}
+
+/* Lista de Partidas Agendadas */
+.partidas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.partida-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background-color: #1e293b;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  color: #ffffff;
+}
+
+.partida-times {
+  font-weight: 500;
+}
+
+.partida-detalhes-info {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.partidas-vazio {
+  color: #94a3b8;
+  font-size: 14px;
+}

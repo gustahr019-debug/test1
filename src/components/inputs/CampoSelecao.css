@@ -1,0 +1,28 @@
+.select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.select-field-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.select-field-select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: white;
+}
+
+.select-field-select:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.select-field-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

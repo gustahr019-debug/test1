@@ -1,0 +1,40 @@
+/* EditarUsuario.css */
+
+.editar-usuario-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #000000;
+  color: white;
+}
+
+.editar-usuario-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.editar-usuario-form {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+
+  background-color: #0d1b2b;
+  border: 2px solid #ff6b00;
+  border-radius: 12px;
+}
+.editar-usuario-form input,
+.editar-usuario-form select,
+.editar-usuario-form textarea {
+  background-color: #132238;
+  color: white;
+
+  border: 1px solid #ff6b00;
+  border-radius: 8px;
+}
+
+.editar-usuario-form label {
+  color: white;
+  font-weight: 600;
+}

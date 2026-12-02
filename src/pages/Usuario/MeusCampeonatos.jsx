@@ -20,8 +20,9 @@ export default function MeusCampeonatos() {
   const [abaAtiva, setAbaAtiva] = useState("campeonatos"); // "campeonatos", "perfil", "calendario", "rankings"
 
   useEffect(() => {
+    console.log(!usuarioLogado());
     if (!usuarioLogado()) {
-      navigate("/");
+      navigate("/", { replace: true });
     }
 
     if (!timeLogado()) {

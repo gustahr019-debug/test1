@@ -57,14 +57,14 @@ export default function Login() {
           },
         });
         return;
+      } else {
+        // Login de utilizador comum
+        navigate("/meus-campeonatos", {
+          state: {
+            usuario: usuario,
+          },
+        });
       }
-
-      // Login de utilizador comum
-      navigate("/meus-campeonatos", {
-        state: {
-          usuario: usuario,
-        },
-      });
     } catch (error) {
       console.error("Erro no login:", error);
       setErro(error.message || "E-mail ou senha incorretos.");

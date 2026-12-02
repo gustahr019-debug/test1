@@ -7,6 +7,7 @@ import "./PainelAdm.css";
 export default function Partidas({ campeonatosAdmin }) {
   const [partidas, setPartidas] = useState([]);
   const [times, setTimes] = useState([]);
+  const [todosTimes, setTodosTimes] = useState([]);
 
   const [timeCasa, setTimeCasa] = useState("");
   const [timeVisitante, setTimeVisitante] = useState("");
@@ -23,6 +24,17 @@ export default function Partidas({ campeonatosAdmin }) {
     }
   }
 
+  async function carregarTodosTimes() {
+    try {
+      if (timesApi.listar) {
+        const dados = await timesApi.listar();
+        setTodosTimes(dados || []);
+      }
+    } catch (err) {
+      console.error("Erro ao carregar todos os times:", err);
+    }
+  }
+
   async function carregarTimes() {
     if (!campeonato) {
       setTimes([]);
@@ -35,9 +47,21 @@ export default function Partidas({ campeonatosAdmin }) {
       console.error("Erro ao carregar Times:", err);
     }
   }
+  async function excluirPartida(idPartida) {
+    if (!window.confirm("Tens a certeza que pretendes excluir esta partida?"))
+      return;
+    try {
+      await partidasApi.excluir(idPartida);
+      alert("Partida excluída com sucesso!");
+      await carregarPartidas();
+    } catch (err) {
+      alert("Erro ao excluir partida: " + err.message);
+    }
+  }
 
   useEffect(() => {
     carregarPartidas();
+    carregarTodosTimes();
   }, []);
 
   useEffect(() => {
@@ -77,22 +101,54 @@ export default function Partidas({ campeonatosAdmin }) {
     }
   }
 
-  // Extrai os IDs dos campeonatos deste admin
   const idsCampeonatosAdmin = (campeonatosAdmin || []).map(
     (c) => c.id_campeonato,
   );
 
-  // Filtra as partidas: mostra apenas as que pertencem aos campeonatos deste admin
+  // Filtra as partidas e garante que só mostra as que têm times válidos (sem "Tempo #")
   const partidasFiltradas = (partidas || []).filter((p) => {
     if (!p) return false;
     const pertenceAoAdmin = idsCampeonatosAdmin.includes(p.id_campeonato);
     if (!pertenceAoAdmin) return false;
 
     if (campeonato) {
-      return String(p.id_campeonato) === String(campeonato);
+      if (String(p.id_campeonato) !== String(campeonato)) return false;
     }
-    return true;
+
+    // Opcional: Se quiseres ocultar partidas antigas órfãs que não têm os times associados
+    const nome1 =
+      p.time_1?.nome ||
+      timesNormalizados.find((t) => String(t.id_time) === String(p.id_time_1))
+        ?.nome;
+    const nome2 =
+      p.time_2?.nome ||
+      timesNormalizados.find((t) => String(t.id_time) === String(p.id_time_2))
+        ?.nome;
+
+    return nome1 && nome2; // Só mostra se encontrar o nome de ambos os times
   });
+
+  // Normaliza os dados caso venham dentro de .time ou diretamente no objeto
+  const timesNormalizados = (times || [])
+    .map((item) => item?.time || item)
+    .filter((t) => t && t.id_time);
+
+  // Função auxiliar para descobrir o nome do time na lista de partidas
+  function obterNomeTime(idTime, objetoTime) {
+    if (objetoTime?.nome) return objetoTime.nome;
+
+    const encontradoNoCamp = timesNormalizados.find(
+      (t) => String(t.id_time) === String(idTime),
+    );
+    if (encontradoNoCamp?.nome) return encontradoNoCamp.nome;
+
+    const encontradoGeral = (todosTimes || [])
+      .map((item) => item?.time || item)
+      .find((t) => t && String(t.id_time) === String(idTime));
+    if (encontradoGeral?.nome) return encontradoGeral.nome;
+
+    return `Time #${idTime}`;
+  }
 
   return (
     <div
@@ -139,6 +195,7 @@ export default function Partidas({ campeonatosAdmin }) {
         >
           <div>
             <label
+              htmlFor="campeonato"
               style={{
                 display: "block",
                 color: "#94a3b8",
@@ -150,6 +207,8 @@ export default function Partidas({ campeonatosAdmin }) {
               Campeonato
             </label>
             <select
+              id="campeonato"
+              name="campeonato"
               value={campeonato}
               onChange={(e) => setCampeonato(e.target.value)}
               style={{
@@ -177,6 +236,7 @@ export default function Partidas({ campeonatosAdmin }) {
             {/* Time da Casa */}
             <div style={{ flex: 1 }}>
               <label
+                htmlFor="timeCasa"
                 style={{
                   display: "block",
                   color: "#94a3b8",
@@ -188,6 +248,8 @@ export default function Partidas({ campeonatosAdmin }) {
                 Time da Casa
               </label>
               <select
+                id="timeCasa"
+                name="timeCasa"
                 value={timeCasa}
                 onChange={(e) => setTimeCasa(e.target.value)}
                 disabled={!campeonato}
@@ -205,15 +267,11 @@ export default function Partidas({ campeonatosAdmin }) {
                 <option value="" disabled>
                   Selecione um time
                 </option>
-                {(times || [])
-                  .filter(
-                    (item) =>
-                      item?.time &&
-                      String(item.time.id_time) !== String(timeVisitante),
-                  )
-                  .map((item) => (
-                    <option key={item.time.id_time} value={item.time.id_time}>
-                      {item.time.nome} ({item.time.cidade})
+                {timesNormalizados
+                  .filter((t) => String(t.id_time) !== String(timeVisitante))
+                  .map((t) => (
+                    <option key={t.id_time} value={t.id_time}>
+                      {t.nome} {t.cidade ? `(${t.cidade})` : ""}
                     </option>
                   ))}
               </select>
@@ -222,6 +280,7 @@ export default function Partidas({ campeonatosAdmin }) {
             {/* Time Visitante */}
             <div style={{ flex: 1 }}>
               <label
+                htmlFor="timeVisitante"
                 style={{
                   display: "block",
                   color: "#94a3b8",
@@ -233,6 +292,8 @@ export default function Partidas({ campeonatosAdmin }) {
                 Time Visitante
               </label>
               <select
+                id="timeVisitante"
+                name="timeVisitante"
                 value={timeVisitante}
                 onChange={(e) => setTimeVisitante(e.target.value)}
                 disabled={!campeonato}
@@ -250,15 +311,11 @@ export default function Partidas({ campeonatosAdmin }) {
                 <option value="" disabled>
                   Selecione um time
                 </option>
-                {(times || [])
-                  .filter(
-                    (item) =>
-                      item?.time &&
-                      String(item.time.id_time) !== String(timeCasa),
-                  )
-                  .map((item) => (
-                    <option key={item.time.id_time} value={item.time.id_time}>
-                      {item.time.nome} ({item.time.cidade})
+                {timesNormalizados
+                  .filter((t) => String(t.id_time) !== String(timeCasa))
+                  .map((t) => (
+                    <option key={t.id_time} value={t.id_time}>
+                      {t.nome} {t.cidade ? `(${t.cidade})` : ""}
                     </option>
                   ))}
               </select>
@@ -268,6 +325,7 @@ export default function Partidas({ campeonatosAdmin }) {
           <div style={{ display: "flex", gap: "16px" }}>
             <div style={{ flex: 1 }}>
               <label
+                htmlFor="dataHora"
                 style={{
                   display: "block",
                   color: "#94a3b8",
@@ -279,6 +337,8 @@ export default function Partidas({ campeonatosAdmin }) {
                 Data e Hora
               </label>
               <input
+                id="dataHora"
+                name="dataHora"
                 type="datetime-local"
                 value={dataHora}
                 onChange={(e) => setDataHora(e.target.value)}
@@ -295,6 +355,7 @@ export default function Partidas({ campeonatosAdmin }) {
             </div>
             <div style={{ flex: 1 }}>
               <label
+                htmlFor="localPartida"
                 style={{
                   display: "block",
                   color: "#94a3b8",
@@ -306,6 +367,8 @@ export default function Partidas({ campeonatosAdmin }) {
                 Local
               </label>
               <input
+                id="localPartida"
+                name="local"
                 type="text"
                 placeholder="Ex: Estádio Municipal"
                 value={local}
@@ -374,22 +437,28 @@ export default function Partidas({ campeonatosAdmin }) {
             style={{ display: "flex", flexDirection: "column", gap: "12px" }}
           >
             {partidasFiltradas.map((partida) => {
+              const globalTimes = (todosTimes || []).map(
+                (item) => item?.time || item,
+              );
+
               const nomeTime1 =
                 partida.time_1?.nome ||
-                times.find(
-                  (t) =>
-                    t?.time &&
-                    String(t.time.id_time) === String(partida.id_time_1),
-                )?.time?.nome ||
+                globalTimes.find(
+                  (t) => t && String(t.id_time) === String(partida.id_time_1),
+                )?.nome ||
+                timesNormalizados.find(
+                  (t) => t && String(t.id_time) === String(partida.id_time_1),
+                )?.nome ||
                 `Time #${partida.id_time_1}`;
 
               const nomeTime2 =
                 partida.time_2?.nome ||
-                times.find(
-                  (t) =>
-                    t?.time &&
-                    String(t.time.id_time) === String(partida.id_time_2),
-                )?.time?.nome ||
+                globalTimes.find(
+                  (t) => t && String(t.id_time) === String(partida.id_time_2),
+                )?.nome ||
+                timesNormalizados.find(
+                  (t) => t && String(t.id_time) === String(partida.id_time_2),
+                )?.nome ||
                 `Time #${partida.id_time_2}`;
 
               const dataFormatada = partida.data_hora
@@ -403,14 +472,43 @@ export default function Partidas({ campeonatosAdmin }) {
                 : "Data a definir";
 
               return (
-                <div key={partida.id_partida} className="partida-item">
-                  <strong>
-                    {nomeTime1} <span style={{ color: "#ff6600" }}>vs</span>{" "}
-                    {nomeTime2}
-                  </strong>
-                  <span>
-                    📅 {dataFormatada} · {partida.local || "Estádio Municipal"}
-                  </span>
+                <div
+                  key={partida.id_partida}
+                  className="partida-item"
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
+                  <div>
+                    <strong>
+                      {nomeTime1} <span style={{ color: "#ff6600" }}>vs</span>{" "}
+                      {nomeTime2}
+                    </strong>
+                    <span>
+                      📅 {dataFormatada} ·{" "}
+                      {partida.local || "Estádio Municipal"}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => excluirPartida(partida.id_partida)}
+                    style={{
+                      backgroundColor: "#ef4444",
+                      color: "#fff",
+                      border: "none",
+                      padding: "6px 12px",
+                      borderRadius: "6px",
+                      cursor: "pointer",
+                      fontWeight: "600",
+                      fontSize: "12px",
+                      transition: "background 0.2s",
+                    }}
+                  >
+                    Excluir
+                  </button>
                 </div>
               );
             })}

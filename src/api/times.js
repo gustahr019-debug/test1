@@ -59,12 +59,15 @@ const timesApi = {
   },
 
   // Lista apenas os times inscritos em um campeonato específico
+  // Lista apenas os times inscritos em um campeonato específico
   listarPorCampeonato: async (idCampeonato) => {
     const { data, error } = await supabase
       .from("times_campeonato")
       .select(
         `
-        *,
+        id_times_campeonato,
+        id_time,
+        id_campeonato,
         time (
           id_time,
           nome,
@@ -75,7 +78,18 @@ const timesApi = {
       .eq("id_campeonato", idCampeonato);
 
     if (error) throw error;
-    return data || [];
+
+    // Mapeia para achatar e garantir que devolvemos diretamente os dados do time com o id correto
+    return (data || []).map((item) => {
+      if (item.time) {
+        return {
+          id_time: item.time.id_time,
+          nome: item.time.nome,
+          cidade: item.time.cidade,
+        };
+      }
+      return item;
+    });
   },
 
   // Busca o time de um usuário

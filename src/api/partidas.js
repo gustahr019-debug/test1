@@ -1,22 +1,40 @@
+// src/api/partidas.js
 import { supabase } from "./http";
 
 const partidasApi = {
-  // Busca as partidas com os nomes dos times e dados do campeonato
+  // Busca as partidas e garante os dados dos times
   listar: async () => {
-    const { data, error } = await supabase
+    // 1. Busca as partidas
+    const { data: partidasData, error: partidasError } = await supabase
       .from("partidas")
-      .select(
-        `
-        *,
-        time_1:id_time_1 ( id_time, nome, cidade ),
-        time_2:id_time_2 ( id_time, nome, cidade ),
-        campeonato:id_campeonato ( * )
-      `,
-      )
+      .select("*")
       .order("id_partida", { ascending: false });
 
-    if (error) throw error;
-    return data;
+    if (partidasError) throw partidasError;
+    if (!partidasData || partidasData.length === 0) return [];
+
+    // 2. Busca todos os times para garantir o mapeamento caso a relação do Supabase falhe
+    const { data: timesData } = await supabase
+      .from("time")
+      .select("id_time, nome, cidade");
+
+    const mapaTimes = {};
+    (timesData || []).forEach((t) => {
+      mapaTimes[t.id_time] = t;
+    });
+
+    // 3. Associa os nomes corretos a cada partida
+    const partidasCompletas = partidasData.map((p) => {
+      return {
+        ...p,
+        time_1: p.time_1 ||
+          mapaTimes[p.id_time_1] || { nome: `Time #${p.id_time_1}` },
+        time_2: p.time_2 ||
+          mapaTimes[p.id_time_2] || { nome: `Time #${p.id_time_2}` },
+      };
+    });
+
+    return partidasCompletas;
   },
 
   criar: async (dados) => {
@@ -46,6 +64,7 @@ const partidasApi = {
     if (error) throw error;
     return data;
   },
+
   // Zera o placar e volta a partida para "Agendada"
   limparResultado: async (idPartida) => {
     const { data, error } = await supabase
@@ -61,6 +80,16 @@ const partidasApi = {
 
     if (error) throw error;
     return data;
+  },
+  // Exclui uma partida pelo ID
+  excluir: async (idPartida) => {
+    const { error } = await supabase
+      .from("partidas")
+      .delete()
+      .eq("id_partida", idPartida);
+
+    if (error) throw error;
+    return true;
   },
 };
 

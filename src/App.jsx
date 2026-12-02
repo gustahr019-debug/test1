@@ -5,7 +5,6 @@ import Layout from "./Layout/Layout";
 import Home from "./pages/Home/Home";
 
 import ListaUsuarios from "./pages/Usuarios/ListaUsuarios";
-import CriarUsuario from "./pages/Usuarios/CriarUsuario";
 import EditarUsuario from "./pages/Usuarios/EditarUsuario";
 import VisualizarUsuario from "./pages/Usuarios/VisualizarUsuario";
 import PainelAdm from "./pages/administrador/PainelAdm";
@@ -24,8 +23,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route index element={<Home />} />
-        <Route path="login" element={<Login />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/cadastro" element={<Cadastro />} />
         <Route path="/admin/campeonatos/criar" element={<CriarCampeonato />} />
         {/* Telas principais */}
@@ -33,7 +32,7 @@ export default function App() {
           <Route path="usuarios" element={<ListaUsuarios />} />
           <Route path="usuarios/:id" element={<VisualizarUsuario />} />
           <Route path="usuarios/:id/editar" element={<EditarUsuario />} />
-          <Route path="admin" element={<PainelAdm />} />
+          <Route path="/admin" element={<PainelAdm />} />
           <Route path="/meus-campeonatos" element={<MeusCampeonatos />} />
           <Route path="/times" element={<Times />} />
           <Route path="/partidas" element={<Partidas />} />
